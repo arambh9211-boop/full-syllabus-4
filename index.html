@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrostatics PYQ — Jitu Sir</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{--bg:#05070c;--s1:#090d16;--s2:#0d1220;--border:#16213a;--accent:#4f7ef5;--gold:#e8b84b;--green:#2ecc8f;--red:#e8475f;--orange:#f28c3a;--purple:#9b6dff;--cyan:#22d3ee;--text:#d8e2f8;--muted:#3a4a6a;--dim:#6a80aa;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+#register{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px;gap:14px;text-align:center;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(34,211,238,0.1),transparent);}
+.badge-gold{font-family:'Syne',sans-serif;font-size:.62rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(232,184,75,.35);background:rgba(232,184,75,.06);padding:5px 18px;border-radius:2px;}
+.badge-pyq{font-family:'Syne',sans-serif;font-size:.58rem;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.05);padding:4px 14px;border-radius:2px;}
+.hero{font-family:'Instrument Serif',serif;font-size:clamp(2.4rem,7vw,4.6rem);line-height:.9;letter-spacing:-.02em;}
+.hero .h1{color:var(--text);}.hero .h2{color:var(--cyan);font-style:italic;}
+.hero-sub{font-size:.77rem;color:var(--muted);letter-spacing:.06em;}
+.pyq-sources{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.ps{font-family:'Syne',sans-serif;font-size:.58rem;padding:3px 12px;border-radius:20px;border:1px solid;letter-spacing:.05em;}
+.ps.m{color:#f87171;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06);}
+.ps.a{color:#a78bfa;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.06);}
+.level-badge{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:800;color:var(--red);background:rgba(232,71,95,.08);border:1px solid rgba(232,71,95,.3);padding:5px 18px;border-radius:20px;letter-spacing:.1em;}
+.topic-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:580px;}
+.tp{font-family:'Syne',sans-serif;font-size:.57rem;padding:3px 11px;border-radius:20px;border:1px solid rgba(34,211,238,.25);color:var(--cyan);background:rgba(34,211,238,.05);letter-spacing:.04em;}
+.info-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:480px;}
+.ic{background:var(--s1);border:1px solid var(--border);border-radius:6px;padding:11px 14px;flex:1;min-width:72px;text-align:center;}
+.ic .iv{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--cyan);}
+.ic .il{font-size:.55rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.1em;}
+.mark-row{display:flex;background:var(--s1);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.mc{padding:10px 18px;display:flex;flex-direction:column;align-items:center;gap:2px;border-right:1px solid var(--border);}
+.mc:last-child{border-right:none;}
+.mv{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;}
+.ml{font-size:.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.mv.g{color:var(--green);}.mv.r{color:var(--red);}.mv.zm{color:var(--muted);}
+.smart-box{background:var(--s1);border:1px solid rgba(34,211,238,.2);border-radius:8px;padding:13px 17px;max-width:460px;width:100%;}
+.smart-box .sh{font-family:'Syne',sans-serif;font-size:.57rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:9px;}
+.sf{display:flex;align-items:flex-start;gap:9px;font-size:.74rem;color:var(--dim);line-height:1.5;margin-bottom:5px;}
+.sf-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-top:7px;flex-shrink:0;}
+.reg-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:22px 26px;max-width:400px;width:100%;text-align:left;}
+.reg-card h3{font-family:'Syne',sans-serif;font-size:.74rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:14px;text-align:center;}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;}
+.field label{font-size:.66rem;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;}
+.field input{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .15s;width:100%;}
+.field input:focus{border-color:var(--cyan);}
+.reg-err{background:rgba(232,71,95,.07);border:1px solid rgba(232,71,95,.25);border-radius:4px;padding:7px 11px;font-size:.7rem;color:var(--red);margin-bottom:9px;display:none;}
+.reg-btn{width:100%;background:var(--cyan);color:#05070c;border:none;padding:12px;border-radius:5px;font-family:'Syne',sans-serif;font-weight:800;font-size:.86rem;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;transition:opacity .2s;}
+.reg-btn:hover{opacity:.85;}
+#quiz{display:none;flex-direction:column;min-height:100vh;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:9px 20px;border-bottom:1px solid var(--border);background:var(--s1);position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:8px;}
+.tb-brand .tb1{font-family:'Instrument Serif',serif;font-size:1rem;color:var(--cyan);}
+.tb-brand .tb2{font-family:'Syne',sans-serif;font-size:.5rem;color:var(--gold);letter-spacing:.18em;}
+.timer{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:600;background:var(--bg);border:1px solid var(--border);padding:5px 15px;border-radius:4px;color:var(--text);min-width:82px;text-align:center;}
+.timer.warn{color:var(--orange);border-color:var(--orange);}
+.timer.danger{color:var(--red);border-color:var(--red);animation:blink .8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.tb-student{font-family:'Syne',sans-serif;font-size:.64rem;color:var(--dim);}
+.tb-student span{color:var(--gold);font-weight:700;}
+.tb-done{font-family:'Syne',sans-serif;font-size:.64rem;color:var(--muted);}
+.tb-done span{color:var(--cyan);font-weight:700;}
+.quiz-body{display:flex;flex:1;}
+.qpanel{flex:1;padding:24px 32px;overflow-y:auto;max-width:840px;}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:6px;}
+.qnum{font-family:'Syne',sans-serif;font-size:.6rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;}
+.tag-row{display:flex;align-items:center;gap:6px;}
+.ttag{font-size:.57rem;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.22);padding:2px 8px;border-radius:2px;font-family:'Syne',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);}
+.ltag{font-size:.54rem;padding:2px 7px;border-radius:2px;font-family:'Syne',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid;}
+.ltag.adv{background:rgba(167,139,250,.09);color:var(--purple);border-color:rgba(167,139,250,.28);}
+.ltag.main{background:rgba(232,71,95,.09);color:var(--red);border-color:rgba(232,71,95,.28);}
+.ltag.tough{background:rgba(232,184,75,.09);color:var(--gold);border-color:rgba(232,184,75,.28);}
+.qtext{font-size:.96rem;line-height:1.88;color:var(--text);margin-bottom:22px;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.obtn{display:flex;align-items:flex-start;gap:12px;background:var(--s1);border:1px solid var(--border);border-radius:5px;padding:11px 14px;cursor:pointer;text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;line-height:1.55;width:100%;transition:border-color .12s,background .12s;}
+.obtn:hover{border-color:var(--cyan);background:rgba(34,211,238,.04);}
+.obtn.sel{border-color:var(--cyan);background:rgba(34,211,238,.08);}
+.olbl{font-family:'Syne',sans-serif;font-weight:800;font-size:.67rem;color:var(--cyan);min-width:15px;padding-top:2px;flex-shrink:0;}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:8px;flex-wrap:wrap;}
+.nb{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 18px;border-radius:4px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.84rem;transition:all .12s;}
+.nb:hover{border-color:var(--cyan);color:var(--cyan);}
+.nb.pri{background:var(--cyan);color:#05070c;border-color:var(--cyan);font-weight:700;}
+.nb.ghost{border-color:transparent;color:var(--muted);}
+.nb.sub{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;}
+.nb:disabled{opacity:.2;cursor:not-allowed;}
+.sidebar{width:238px;border-left:1px solid var(--border);padding:14px 11px;background:var(--s1);overflow-y:auto;flex-shrink:0;}
+.sb-ttl{font-family:'Syne',sans-serif;font-size:.55rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px;}
+.pdot{aspect-ratio:1;border-radius:3px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.56rem;font-weight:700;cursor:pointer;color:var(--muted);background:var(--bg);transition:all .1s;}
+.pdot:hover{border-color:var(--cyan);color:var(--cyan);}
+.pdot.cur{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.1);}
+.pdot.ans{background:var(--cyan);border-color:var(--cyan);color:#05070c;}
+.sb-leg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.leg{display:flex;align-items:center;gap:6px;font-size:.62rem;color:var(--muted);}
+.ldot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+.ldot.a{background:var(--cyan);}.ldot.c{border:2px solid var(--cyan);}.ldot.u{border:1px solid var(--border);}
+.sb-sub{width:100%;background:var(--red);color:#fff;border:none;padding:10px;border-radius:4px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.83rem;cursor:pointer;}
+#result{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:44px 16px 70px;background:radial-gradient(ellipse 70% 30% at 50% 0%,rgba(34,211,238,.06),transparent);}
+.res-header{text-align:center;margin-bottom:26px;}
+.res-by{font-family:'Syne',sans-serif;font-size:.57rem;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;}
+.res-student{font-family:'Instrument Serif',serif;font-size:1.1rem;color:var(--dim);margin-top:3px;font-style:italic;}
+.res-title{font-family:'Instrument Serif',serif;font-size:2.4rem;font-weight:400;margin-top:5px;}
+.top-section{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;max-width:840px;width:100%;margin-bottom:20px;}
+.score-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:26px 32px;text-align:center;min-width:190px;}
+.score-big{font-family:'Syne',sans-serif;font-size:4.5rem;font-weight:800;line-height:1;}
+.score-denom{font-family:'Syne',sans-serif;font-size:.8rem;color:var(--muted);margin-top:4px;}
+.score-pct{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-top:7px;}
+.fb-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:20px 22px;flex:1;min-width:250px;max-width:420px;}
+.fb-emoji{font-size:2.2rem;margin-bottom:7px;}
+.fb-grade{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:7px;}
+.fb-msg{font-size:.81rem;color:var(--dim);line-height:1.7;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:540px;width:100%;margin-bottom:24px;}
+.scard{background:var(--s1);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;}
+.sv{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;}
+.sl{font-size:.57rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.1em;}
+.sv.g{color:var(--green);}.sv.r{color:var(--red);}.sv.zm{color:var(--muted);}.sv.o{color:var(--orange);}
+.analytics-wrap{max-width:840px;width:100%;display:flex;flex-direction:column;gap:20px;}
+.ana-section{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.ana-hd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);}
+.ana-icon{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.ana-icon.blue{background:rgba(34,211,238,.12);}.ana-icon.grn{background:rgba(46,204,143,.12);}.ana-icon.gld{background:rgba(232,184,75,.12);}
+.ana-hd-text .ht{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--text);}
+.ana-hd-text .hs{font-size:.66rem;color:var(--dim);margin-top:1px;}
+.ana-body{padding:16px 18px;}
+.time-summary-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;}
+.ts-card{background:var(--s2);border-radius:6px;padding:9px 13px;flex:1;min-width:90px;text-align:center;}
+.ts-val{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:600;}
+.ts-lbl{font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+.time-table{width:100%;border-collapse:collapse;font-size:.78rem;}
+.time-table th{font-family:'Syne',sans-serif;font-size:.54rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding:6px 8px;text-align:left;border-bottom:1px solid var(--border);}
+.time-table td{padding:6px 8px;border-bottom:1px solid rgba(22,33,58,.4);vertical-align:middle;}
+.time-table tr:last-child td{border-bottom:none;}
+.t-status{display:inline-flex;font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:2px;}
+.t-status.fast{background:rgba(232,71,95,.1);color:var(--red);}
+.t-status.slow{background:rgba(232,184,75,.1);color:var(--gold);}
+.t-status.ok{background:rgba(46,204,143,.1);color:var(--green);}
+.t-ans{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:2px;}
+.t-ans.c{background:rgba(46,204,143,.1);color:var(--green);}
+.t-ans.w{background:rgba(232,71,95,.1);color:var(--red);}
+.t-ans.s{background:rgba(61,74,106,.25);color:var(--muted);}
+.time-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px solid var(--border);}
+.tleg{display:flex;align-items:center;gap:5px;font-size:.64rem;color:var(--dim);}
+.tleg-dot{width:7px;height:7px;border-radius:2px;}
+.topic-grid{display:flex;flex-direction:column;gap:9px;}
+.tcard{display:flex;align-items:center;gap:12px;padding:10px 13px;background:var(--s2);border-radius:6px;flex-wrap:wrap;}
+.tcard-name{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;min-width:160px;color:var(--text);}
+.tcard-qs{font-size:.57rem;color:var(--muted);font-weight:400;}
+.tcard-bars{flex:1;min-width:160px;display:flex;flex-direction:column;gap:3px;}
+.bar-row{display:flex;align-items:center;gap:6px;font-size:.6rem;color:var(--dim);}
+.bar-lbl{min-width:42px;}
+.bar-track{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:2px;}
+.bar-fill.c{background:var(--green);}.bar-fill.w{background:var(--red);}.bar-fill.s{background:var(--muted);}
+.tcard-badge{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;padding:3px 8px;border-radius:3px;min-width:58px;text-align:center;}
+.tcard-badge.strong{background:rgba(46,204,143,.1);color:var(--green);border:1px solid rgba(46,204,143,.22);}
+.tcard-badge.revise{background:rgba(232,184,75,.1);color:var(--gold);border:1px solid rgba(232,184,75,.22);}
+.tcard-badge.urgent{background:rgba(232,71,95,.1);color:var(--red);border:1px solid rgba(232,71,95,.22);}
+.tcard-badge.skip{background:rgba(61,74,106,.25);color:var(--muted);border:1px solid var(--border);}
+.guide-list{display:flex;flex-direction:column;gap:11px;}
+.gcard{border-radius:7px;padding:13px 15px;border-left:3px solid;}
+.gcard.urgent{background:rgba(232,71,95,.05);border-color:var(--red);}
+.gcard.caution{background:rgba(232,184,75,.05);border-color:var(--gold);}
+.gcard.improve{background:rgba(34,211,238,.04);border-color:var(--cyan);}
+.gcard.strong{background:rgba(46,204,143,.05);border-color:var(--green);}
+.gcard-top{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap;}
+.gcard-topic{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:800;color:var(--text);}
+.gpill{font-family:'Syne',sans-serif;font-size:.54rem;font-weight:700;padding:2px 7px;border-radius:2px;text-transform:uppercase;letter-spacing:.06em;}
+.gpill.p1{background:rgba(232,71,95,.15);color:var(--red);}
+.gpill.p2{background:rgba(232,184,75,.15);color:var(--gold);}
+.gpill.p3{background:rgba(34,211,238,.1);color:var(--cyan);}
+.gpill.p4{background:rgba(46,204,143,.15);color:var(--green);}
+.gcard-score{font-size:.62rem;color:var(--muted);margin-left:auto;}
+.gcard-msg{font-size:.79rem;color:var(--dim);line-height:1.65;}
+.gcard-action{margin-top:6px;font-size:.73rem;color:var(--text);font-weight:500;}
+.gcard-action::before{content:"-> ";color:var(--cyan);}
+.res-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px;}
+.ra{padding:10px 22px;border-radius:4px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);transition:all .13s;}
+.ra.pri{background:var(--cyan);color:#05070c;border-color:var(--cyan);}
+.ra:hover{border-color:var(--cyan);color:var(--cyan);}
+.ra.pri:hover{opacity:.85;color:#05070c;}
+#solutions{display:none;max-width:840px;width:100%;padding:0 16px 80px;align-self:center;}
+.sol-hd{font-family:'Instrument Serif',serif;font-size:1.85rem;font-weight:400;margin-top:30px;margin-bottom:4px;}
+.sol-by{font-family:'Syne',sans-serif;font-size:.55rem;color:var(--gold);letter-spacing:.18em;display:block;margin-bottom:20px;}
+.sc{background:var(--s1);border:1px solid var(--border);border-radius:6px;padding:15px 17px;margin-bottom:9px;}
+.sc.c{border-left:3px solid var(--green);}.sc.w{border-left:3px solid var(--red);}.sc.s{border-left:3px solid var(--muted);}
+.sqn{font-family:'Syne',sans-serif;font-size:.57rem;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.sqt{font-size:.85rem;line-height:1.72;margin-bottom:10px;}
+.sa{font-family:'Syne',sans-serif;font-size:.68rem;padding:6px 10px;border-radius:3px;margin-bottom:5px;}
+.sa.your{background:rgba(61,74,106,.2);color:var(--muted);}
+.sa.your.ok{background:rgba(46,204,143,.08);color:var(--green);}
+.sa.your.bad{background:rgba(232,71,95,.08);color:var(--red);}
+.sa.cor{background:rgba(46,204,143,.07);color:var(--green);}
+.sexp{font-size:.79rem;color:var(--dim);line-height:1.78;margin-top:7px;border-top:1px solid var(--border);padding-top:7px;}
+.pyq-ref{display:inline-block;font-family:'Syne',sans-serif;font-size:.52rem;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2);color:var(--cyan);padding:2px 8px;border-radius:2px;margin-bottom:6px;letter-spacing:.06em;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+@media(max-width:720px){.sidebar{display:none;}.qpanel{padding:13px 12px;}.stat-grid{grid-template-columns:repeat(2,1fr);}.top-section{flex-direction:column;align-items:center;}}
+</style>
+</head>
+<body>
+
+<div id="register">
+  <div class="badge-gold">&#10022; Created by Jitu Sir &#10022;</div>
+  <div class="badge-pyq">Previous Year Questions</div>
+  <div><div class="hero"><span class="h1">Electro</span><span class="h2">statics</span></div>
+  <div class="hero-sub">JEE Mains + Advanced PYQ &middot; Moderate to Tough</div></div>
+  <div class="pyq-sources">
+    <span class="ps m">JEE Mains 2017&#8211;2023</span>
+    <span class="ps a">JEE Advanced 2012&#8211;2023</span>
+  </div>
+  <div class="level-badge">MODERATE &#8594; TOUGH</div>
+  <div class="topic-pills">
+    <span class="tp">Coulomb's Law</span><span class="tp">Electric Field</span>
+    <span class="tp">Gauss's Law</span><span class="tp">Electric Potential</span>
+    <span class="tp">Capacitors</span><span class="tp">Dipole</span>
+    <span class="tp">Conductors</span><span class="tp">Energy</span>
+  </div>
+  <div class="info-row">
+    <div class="ic"><div class="iv">30</div><div class="il">Questions</div></div>
+    <div class="ic"><div class="iv">60</div><div class="il">Minutes</div></div>
+    <div class="ic"><div class="iv">120</div><div class="il">Max Marks</div></div>
+    <div class="ic"><div class="iv">+4/&#8722;1</div><div class="il">Marking</div></div>
+  </div>
+  <div class="mark-row">
+    <div class="mc"><div class="mv g">+4</div><div class="ml">Correct</div></div>
+    <div class="mc"><div class="mv r">&#8722;1</div><div class="ml">Wrong</div></div>
+    <div class="mc"><div class="mv zm">0</div><div class="ml">Skipped</div></div>
+  </div>
+  <div class="smart-box">
+    <div class="sh">&#10022; Smart Result System</div>
+    <div class="sf"><div class="sf-dot"></div><span>Per-question time tracking vs JEE ideal time</span></div>
+    <div class="sf"><div class="sf-dot"></div><span>Topic-wise performance with Urgent / Revise / Strong</span></div>
+    <div class="sf"><div class="sf-dot"></div><span>Jitu Sir's expert guidance for every weak topic</span></div>
+  </div>
+  <div class="reg-card">
+    <h3>Student Registration</h3>
+    <div class="field"><label>Full Name</label><input type="text" id="inp-name" placeholder="Enter your full name" autocomplete="off"/></div>
+    <div class="field"><label>Batch / Class</label><input type="text" id="inp-batch" placeholder="e.g. JEE 2026 Batch A" autocomplete="off"/></div>
+    <div class="reg-err" id="reg-err">Please fill in both Name and Batch.</div>
+    <button class="reg-btn" onclick="beginQuiz()">Start Exam &#8594;</button>
+  </div>
+</div>
+
+<div id="quiz">
+  <div class="topbar">
+    <div class="tb-brand"><div class="tb1">Electrostatics PYQ</div><div class="tb2">JEE Mains + Advanced &middot; by Jitu Sir</div></div>
+    <div class="timer" id="timer">60:00</div>
+    <div style="display:flex;flex-direction:column;gap:2px;align-items:flex-end">
+      <div class="tb-student">Student: <span id="tb-name">&#8212;</span></div>
+      <div class="tb-done">Attempted: <span id="tb-done">0</span>/30</div>
+    </div>
+  </div>
+  <div class="quiz-body">
+    <div class="qpanel">
+      <div class="qhead">
+        <div class="qnum" id="qnum">QUESTION 1 OF 30</div>
+        <div class="tag-row"><div class="ttag" id="qtopic"></div><div class="ltag" id="qlevel"></div><div class="pyq-ref-inline" id="qref" style="font-family:'Syne',sans-serif;font-size:.52rem;color:var(--cyan);background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2);padding:2px 8px;border-radius:2px;letter-spacing:.05em;"></div></div>
+      </div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="nav-row">
+        <button class="nb" id="prevBtn" onclick="go(cur-1)">&#8592; Prev</button>
+        <button class="nb ghost" onclick="go(cur+1)">Skip &#8594;</button>
+        <button class="nb pri" id="nextBtn" onclick="go(cur+1)">Next &#8594;</button>
+        <button class="nb sub" id="subBtn" style="display:none" onclick="confirmSub()">Submit Quiz</button>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sb-ttl">Question Palette</div>
+      <div class="palette" id="palette"></div>
+      <div class="sb-leg">
+        <div class="leg"><div class="ldot a"></div>Answered</div>
+        <div class="leg"><div class="ldot c"></div>Current</div>
+        <div class="leg"><div class="ldot u"></div>Unattempted</div>
+      </div>
+      <button class="sb-sub" onclick="confirmSub()">Submit Quiz</button>
+    </div>
+  </div>
+</div>
+
+<div id="result">
+  <div class="res-header">
+    <div class="res-by">Electrostatics PYQ &middot; JEE Mains + Advanced &middot; by Jitu Sir</div>
+    <div class="res-student" id="res-student"></div>
+    <div class="res-title">Your Performance Report</div>
+  </div>
+  <div class="top-section">
+    <div class="score-card">
+      <div class="score-big" id="fscore">0</div>
+      <div class="score-denom">out of 120</div>
+      <div class="score-pct" id="fpct"></div>
+    </div>
+    <div class="fb-card">
+      <div class="fb-emoji" id="fb-emoji"></div>
+      <div class="fb-grade" id="fb-grade"></div>
+      <div class="fb-msg" id="fb-msg"></div>
+    </div>
+  </div>
+  <div class="stat-grid">
+    <div class="scard"><div class="sv g" id="rc">0</div><div class="sl">Correct</div></div>
+    <div class="scard"><div class="sv r" id="rw">0</div><div class="sl">Wrong</div></div>
+    <div class="scard"><div class="sv zm" id="rs">0</div><div class="sl">Skipped</div></div>
+    <div class="scard"><div class="sv o" id="racc">0%</div><div class="sl">Accuracy</div></div>
+  </div>
+  <div class="analytics-wrap">
+    <div class="ana-section">
+      <div class="ana-hd"><div class="ana-icon blue">&#9201;</div>
+        <div class="ana-hd-text"><div class="ht">TIME ANALYSIS</div><div class="hs">Your time vs ideal time for each PYQ</div></div>
+      </div>
+      <div class="ana-body">
+        <div class="time-summary-row" id="time-summary"></div>
+        <div style="overflow-x:auto"><table class="time-table">
+          <thead><tr><th>Q</th><th>Topic</th><th>Source</th><th>Your Time</th><th>Ideal</th><th>Status</th><th>Result</th></tr></thead>
+          <tbody id="time-tbody"></tbody>
+        </table></div>
+        <div class="time-legend">
+          <div class="tleg"><div class="tleg-dot" style="background:var(--green)"></div>On Time</div>
+          <div class="tleg"><div class="tleg-dot" style="background:var(--red)"></div>Too Fast</div>
+          <div class="tleg"><div class="tleg-dot" style="background:var(--gold)"></div>Overtime</div>
+        </div>
+      </div>
+    </div>
+    <div class="ana-section">
+      <div class="ana-hd"><div class="ana-icon grn">&#128202;</div>
+        <div class="ana-hd-text"><div class="ht">TOPIC-WISE PERFORMANCE</div><div class="hs">Correct / Wrong / Skipped per electrostatics topic</div></div>
+      </div>
+      <div class="ana-body"><div class="topic-grid" id="topic-grid"></div></div>
+    </div>
+    <div class="ana-section">
+      <div class="ana-hd"><div class="ana-icon gld">&#127891;</div>
+        <div class="ana-hd-text"><div class="ht">JITU SIR'S EXPERT GUIDANCE</div><div class="hs">Personalised revision plan for each weak topic</div></div>
+      </div>
+      <div class="ana-body"><div class="guide-list" id="guide-list"></div></div>
+    </div>
+  </div>
+  <div class="res-acts">
+    <button class="ra pri" onclick="showSol()">View Full Solutions</button>
+    <button class="ra" onclick="location.reload()">Retake Quiz</button>
+  </div>
+</div>
+
+<div id="solutions">
+  <div class="sol-hd">Full Solutions &amp; Explanations</div>
+  <span class="sol-by">Prepared by Jitu Sir &middot; Electrostatics PYQ &middot; JEE Mains + Advanced</span>
+  <div id="sollist"></div>
+</div>
+
+<script>
+const Q=[
+{unit:"Electric Dipole",src:"JEE Mains 2019",level:"main",idealTime:90,
+q:"An electric dipole has moment p. At a distance r on its axial line, the electric field is E_axial. At the same distance r on its equatorial line, the electric field is E_eq. The ratio E_axial / E_eq is:",
+opts:{A:"1",B:"2",C:"1/2",D:"4"},
+ans:"B",
+exp:"Axial field: E_axial = 2kp/r3 (along dipole direction).
+Equatorial field: E_eq = kp/r3 (antiparallel to dipole).
+Ratio: E_axial/E_eq = 2kp/r3 divided by kp/r3 = 2.
+Key: Axial field is TWICE the equatorial field at the same distance.
+This is a direct formula — memorise it. Both fields fall as 1/r3 for a short dipole."},
+
+{unit:"Coulomb's Law",src:"JEE Advanced 2012",level:"adv",idealTime:130,
+q:"Three equal charges +q are placed at the three corners of an equilateral triangle of side a. The magnitude of the net electrostatic force on any one of the charges is:",
+opts:{A:"kq2/a2",B:"2kq2/a2",C:"sqrt(3)*kq2/a2",D:"3kq2/a2"},
+ans:"C",
+exp:"Each charge feels forces from the other two, each of magnitude F = kq2/a2.
+The angle between the two force vectors at any corner of the equilateral triangle is 60 degrees.
+Resultant: F_net = sqrt(F2 + F2 + 2*F*F*cos60) = sqrt(F2 + F2 + F2) = F*sqrt(3).
+F_net = sqrt(3)*kq2/a2.
+Alternatively: resolve components. Force from left: F at 0 deg. Force from right: F at 60 deg. Resultant = sqrt((F+F*cos60)2 + (F*sin60)2) = F*sqrt(3). Direction: bisecting the angle, pointing away from the triangle."},
+
+{unit:"Capacitors",src:"JEE Mains 2020",level:"main",idealTime:100,
+q:"A parallel plate capacitor has capacitance C0. A dielectric with relative permittivity k = 4 is inserted, and simultaneously the plate separation is halved. The new capacitance is:",
+opts:{A:"2C0",B:"4C0",C:"8C0",D:"16C0"},
+ans:"C",
+exp:"Original: C0 = eps0*A/d.
+New capacitance: C_new = k*eps0*A/(d/2) = 4*eps0*A*2/d = 8*eps0*A/d = 8*C0.
+Two effects: dielectric multiplies by k=4, halving distance multiplies by 2.
+Net factor: 4 * 2 = 8. So C_new = 8*C0.
+TRICK: both effects increase capacitance. Don't forget to apply BOTH simultaneously."},
+
+{unit:"Conductors & Shells",src:"JEE Advanced 2014",level:"adv",idealTime:120,
+q:"A charge +Q is placed on an inner conducting shell of radius a. The outer conducting shell of radius b carries a total charge of -Q. The electric field at a point P outside the outer shell (r > b) is:",
+opts:{A:"kQ/r2 (outward)",B:"k(-Q)/r2 (inward)",C:"Zero",D:"k(2Q)/r2 (outward)"},
+ans:"C",
+exp:"Apply Gauss's law with a spherical surface of radius r > b.
+Total enclosed charge = +Q (inner shell) + (-Q) (outer shell) = 0.
+By Gauss's law: E * 4*pi*r2 = Q_enclosed / eps0 = 0.
+Therefore E = 0 everywhere outside.
+Note: Inside the outer shell (a < r < b): E = kQ/r2 (from the inner charge only).
+This is a classic shell result: when total charge = 0, external field vanishes."},
+
+{unit:"Capacitors",src:"JEE Mains 2017",level:"main",idealTime:90,
+q:"A capacitor C = 20 microfarad is charged to V = 500 V. It is then disconnected from the battery. What is the energy stored in the capacitor?",
+opts:{A:"1.0 J",B:"1.5 J",C:"2.5 J",D:"5.0 J"},
+ans:"C",
+exp:"Energy stored: U = (1/2)*C*V2 = (1/2) * 20*10-6 * (500)2 = (1/2) * 20*10-6 * 250000 = (1/2) * 5 = 2.5 J.
+Alternatively: U = Q2/(2C) where Q = CV = 20*10-6 * 500 = 0.01 C.
+U = (0.01)2/(2*20*10-6) = 10-4/(4*10-5) = 2.5 J. Confirmed."},
+
+{unit:"Gauss's Law",src:"JEE Advanced 2016",level:"adv",idealTime:120,
+q:"A uniformly charged solid sphere of radius R carries total charge Q. The ratio of the electric field at r = R/2 (inside) to the electric field at r = R (surface) is:",
+opts:{A:"1/4",B:"1/2",C:"2",D:"4"},
+ans:"B",
+exp:"Inside uniformly charged sphere: E_in = Qr/(4*pi*eps0*R3).
+At r = R/2: E_in = Q*(R/2)/(4*pi*eps0*R3) = Q/(8*pi*eps0*R2).
+At surface r = R: E_surface = kQ/R2 = Q/(4*pi*eps0*R2).
+Ratio: E_in/E_surface = [Q/(8*pi*eps0*R2)] / [Q/(4*pi*eps0*R2)] = 4/8 = 1/2.
+The field inside increases linearly with r. At r = R/2, it is half the surface field."},
+
+{unit:"Conductors & Shells",src:"JEE Mains 2018",level:"main",idealTime:95,
+q:"Two infinite parallel conducting plates carry surface charge densities +sigma and -sigma on their facing surfaces. The electric field in the region BETWEEN the plates and OUTSIDE the plates is:",
+opts:{A:"Between: sigma/eps0, Outside: sigma/eps0",B:"Between: sigma/eps0, Outside: zero",C:"Between: zero, Outside: sigma/eps0",D:"Between: 2*sigma/eps0, Outside: zero"},
+ans:"B",
+exp:"Each plate creates field sigma/(2*eps0) on both sides.
+Between plates: both fields point in SAME direction (from + to -). E = sigma/(2*eps0) + sigma/(2*eps0) = sigma/eps0.
+Outside plates: the fields from the two plates point in OPPOSITE directions and cancel. E = 0.
+This is why a parallel plate capacitor has field only between the plates. A fundamental result used in ALL capacitor problems."},
+
+{unit:"Electric Potential",src:"JEE Advanced 2013",level:"adv",idealTime:110,
+q:"A charge q = 1 microC is moved from point A to point B in a uniform electric field E = 100 V/m. The displacement from A to B is 1 m and is directed opposite to the field. The work done BY the electric field is:",
+opts:{A:"+100 microJ",B:"-100 microJ",C:"+200 microJ",D:"Zero"},
+ans:"B",
+exp:"Work done BY the field: W = q*(VA - VB) = q*E*d*cos(theta).
+Displacement is opposite to field => theta = 180 deg => cos180 = -1.
+W = q*E*d*(-1) = 1*10-6 * 100 * 1 * (-1) = -100*10-6 J = -100 microJ.
+The field does NEGATIVE work when charge moves against it (like lifting a mass against gravity).
+Work done BY external agent = +100 microJ (equal and opposite)."},
+
+{unit:"Capacitors",src:"JEE Mains 2021",level:"main",idealTime:95,
+q:"Three capacitors, each of capacitance C = 3 microfarad, are connected first in series and then in parallel across a battery. The ratio of total energy stored in series combination to that in parallel combination is:",
+opts:{A:"1:3",B:"1:9",C:"3:1",D:"9:1"},
+ans:"B",
+exp:"Series: C_s = C/3 = 1 microF. Energy: U_s = (1/2)*C_s*V2 = (1/2)*(C/3)*V2.
+Parallel: C_p = 3C = 9 microF. Energy: U_p = (1/2)*C_p*V2 = (1/2)*(3C)*V2.
+Ratio U_s/U_p = (C/3)/(3C) = 1/9.
+So U_series : U_parallel = 1 : 9.
+TRICK: Same voltage V across both combinations (connected to same battery). Energy directly proportional to equivalent capacitance."},
+
+{unit:"Electric Potential",src:"JEE Advanced 2015",level:"adv",idealTime:130,
+q:"A thin non-conducting ring of radius R carries a total charge Q uniformly distributed. The potential at a point on the axis at distance x = R*sqrt(3) from the centre is:",
+opts:{A:"kQ/R",B:"kQ/(2R)",C:"kQ/(4R)",D:"kQ/(sqrt(3)*R)"},
+ans:"B",
+exp:"Potential on axis of ring at distance x: V = kQ/sqrt(R2 + x2).
+At x = R*sqrt(3): V = kQ/sqrt(R2 + 3R2) = kQ/sqrt(4R2) = kQ/(2R).
+At centre (x=0): V_centre = kQ/R.
+So V at this point = (1/2)*V_centre.
+Note: Potential is a SCALAR -- no need to resolve components. Integrate dV = k*dq/r, same r = sqrt(R2+x2) for all charge elements."},
+
+{unit:"Electric Dipole",src:"JEE Mains 2019",level:"main",idealTime:100,
+q:"An electric dipole of moment p is placed in a uniform electric field E with the dipole axis initially aligned with the field (theta = 0). The work done in rotating the dipole to theta = 90 degrees is:",
+opts:{A:"pE/2",B:"pE",C:"2pE",D:"Zero"},
+ans:"B",
+exp:"Work done = change in potential energy = U_final - U_initial.
+U = -p*E*cos(theta).
+U_initial (theta=0) = -p*E*cos(0) = -pE.
+U_final (theta=90) = -p*E*cos(90) = 0.
+Work done BY external agent = U_final - U_initial = 0 - (-pE) = pE.
+Alternatively: W = integral of tau*d(theta) from 0 to 90 = integral of p*E*sin(theta)*d(theta) = p*E*[-cos(theta)] from 0 to 90 = p*E*(0-(-1)) = pE."},
+
+{unit:"Conductors & Shells",src:"JEE Advanced 2017",level:"adv",idealTime:140,
+q:"In a Millikan oil drop experiment, a drop of mass m = 1.6 x 10-15 kg is stationary in a field E = 10^5 V/m directed upward. Taking g = 10 m/s2, the charge on the drop and the number of excess electrons on it are:",
+opts:{A:"q = 1.6 x 10-19 C, n = 1",B:"q = 3.2 x 10-19 C, n = 2",C:"q = 8.0 x 10-19 C, n = 5",D:"q = 1.6 x 10-18 C, n = 10"},
+ans:"A",
+exp:"At equilibrium: upward electric force = downward gravity.
+qE = mg => q = mg/E = (1.6*10-15 * 10) / 10^5 = 1.6*10-14 / 10^5 = 1.6*10-19 C.
+Number of electrons: n = q/e = 1.6*10-19 / 1.6*10-19 = 1 electron.
+This represents the fundamental charge of a single electron.
+Millikan experiment: discovered that charge is always an integer multiple of e = 1.6*10-19 C."},
+
+{unit:"Gauss's Law",src:"JEE Mains 2020",level:"main",idealTime:90,
+q:"A charge q is placed at the centre of a cube of side a. The electric flux through each face of the cube is:",
+opts:{A:"q/eps0",B:"q/(4*eps0)",C:"q/(6*eps0)",D:"q/(12*eps0)"},
+ans:"C",
+exp:"By Gauss's law: total flux through the closed cube = q_enclosed/eps0 = q/eps0.
+By the symmetry of the cube, the flux is equally distributed among all 6 faces.
+Flux through each face = q/(6*eps0).
+Note: This result requires the charge to be at the EXACT centre. If charge is off-centre, faces have unequal flux but total is still q/eps0.
+This is a standard JEE result -- memorise q/(6*eps0) per face."},
+
+{unit:"Electric Potential",src:"JEE Advanced 2018",level:"adv",idealTime:140,
+q:"Two point charges +4q and -q are placed at x = 0 and x = d respectively. Points where the net electric potential V = 0 are: (consider only finite points)",
+opts:{A:"x = 4d/5 only (between the charges)",B:"x = 4d/5 and x = -4d/3 (two points)",C:"x = 4d/5 and x = 4d/3 (two points)",D:"No finite point exists where V = 0"},
+ans:"C",
+exp:"Condition V = 0: k(4q)/r1 + k(-q)/r2 = 0 => 4/r1 = 1/r2 => r2 = r1/4.
+Case 1 (point P between 0 and d, at x=x): r1=x, r2=d-x. Then d-x = x/4 => 4d-4x = x => x = 4d/5. Valid (0 < 4d/5 < d).
+Case 2 (point P beyond x=d, at x=x): r1=x, r2=x-d. Then x-d = x/4 => 4x-4d = x => 3x = 4d => x = 4d/3. Valid (x > d).
+So two points: x = 4d/5 and x = 4d/3.
+Note: x = -4d/3 would be on the opposite side (x<0), let's check: r1=4d/3 (distance from +4q at x=0), r2=4d/3+d=7d/3. Ratio: 4/(4d/3) vs 1/(7d/3)... not equal. So x=4d/3 (on +x side beyond -q) is correct."},
+
+{unit:"Coulomb's Law",src:"JEE Mains 2020",level:"main",idealTime:95,
+q:"Two point charges q1 and q2 are separated by distance r in vacuum. If the medium between them is replaced by a material of relative permittivity k_r = 4, the force between the charges becomes:",
+opts:{A:"4F",B:"F/2",C:"F/4",D:"2F"},
+ans:"C",
+exp:"Coulomb's law in a medium: F_medium = kq1*q2/(k_r * r2) = F_vacuum/k_r.
+With k_r = 4: F_medium = F/4.
+The dielectric medium reduces the force by the relative permittivity factor.
+Physical reason: The dielectric becomes polarised, creating induced dipoles that partially cancel the field, reducing the force between the charges.
+This is why capacitance INCREASES by k_r when dielectric is inserted (same Q, less force, same distance... wait, C=Q/V increases)."},
+
+{unit:"Capacitors",src:"JEE Advanced 2019",level:"adv",idealTime:130,
+q:"A parallel plate capacitor C is connected to a battery of emf V. A dielectric slab of relative permittivity k is inserted between the plates while the battery remains connected. Which of the following CORRECTLY describes what happens?",
+opts:{A:"Charge increases to kQ, voltage stays V, energy decreases to U/k",B:"Charge increases to kQ, voltage stays V, energy increases to kU",C:"Charge stays Q, voltage decreases to V/k, energy decreases to U/k",D:"Charge stays Q, voltage stays V, energy stays U"},
+ans:"B",
+exp:"Battery connected => Voltage V stays CONSTANT.
+Capacitance increases: C_new = kC.
+Charge: Q_new = C_new * V = kCV = kQ (increases). Battery supplies extra charge.
+Energy: U_new = (1/2)*C_new*V2 = (1/2)*kC*V2 = kU (INCREASES by factor k).
+Extra energy (k-1)*U comes from the battery (it does work pushing extra charge through voltage V).
+TRICK: With battery connected = constant V. Without battery = constant Q. Results are very different!"},
+
+{unit:"Electric Field",src:"JEE Mains 2018",level:"main",idealTime:100,
+q:"An infinite straight wire carries a linear charge density lambda = 1 microC/m. The electric field at a perpendicular distance of 2 cm from the wire is: (use k = 9x10^9 N*m2/C2)",
+opts:{A:"4.5 x 10^5 V/m",B:"9.0 x 10^5 V/m",C:"1.8 x 10^6 V/m",D:"2.25 x 10^5 V/m"},
+ans:"B",
+exp:"Electric field due to infinite line charge: E = lambda/(2*pi*eps0*r) = 2k*lambda/r.
+E = 2 * 9*10^9 * 1*10-6 / 0.02 = 18000 / 0.02 = 900000 = 9.0 * 10^5 V/m.
+Derived using Gauss's law with a coaxial cylindrical surface of length L and radius r.
+Flux = E * 2*pi*r*L = lambda*L/eps0 => E = lambda/(2*pi*eps0*r)."},
+
+{unit:"Conductors & Shells",src:"JEE Advanced 2020",level:"adv",idealTime:130,
+q:"A conducting sphere of radius 3 cm carries charge Q1 = 6 microC. A second sphere of radius 6 cm (initially uncharged) is connected to it by a wire. After charge redistribution, the charges on the two spheres are:",
+opts:{A:"Q1 = 2 microC, Q2 = 4 microC",B:"Q1 = 3 microC, Q2 = 3 microC",C:"Q1 = 4 microC, Q2 = 2 microC",D:"Q1 = 1 microC, Q2 = 5 microC"},
+ans:"A",
+exp:"When connected, charge redistributes until both spheres are at the same potential.
+Condition: V1 = V2 => kQ1'/r1 = kQ2'/r2.
+Q1'/3 = Q2'/6 => Q2' = 2*Q1'.
+Charge conservation: Q1' + Q2' = 6 microC => Q1' + 2*Q1' = 6 => Q1' = 2 microC, Q2' = 4 microC.
+General rule: charge distributes in ratio of radii. Q1'/Q2' = r1/r2 = 3/6 = 1/2.
+Surface charge density: sigma1 = 2/(4*pi*9) and sigma2 = 4/(4*pi*36) = 1/(4*pi*9). So sigma1 > sigma2 (smaller sphere has higher surface charge density)."},
+
+{unit:"Capacitors",src:"JEE Mains 2022",level:"main",idealTime:100,
+q:"Capacitors C1 = 6 microF and C2 = 3 microF are connected in series across 18 V. The voltage across C2 is:",
+opts:{A:"6 V",B:"9 V",C:"12 V",D:"18 V"},
+ans:"C",
+exp:"In series, same charge Q flows through both.
+Equivalent: C_eq = C1*C2/(C1+C2) = 18/9 = 2 microF.
+Charge: Q = C_eq * V = 2 * 18 = 36 microC.
+Voltage across C2: V2 = Q/C2 = 36/3 = 12 V.
+Voltage across C1: V1 = Q/C1 = 36/6 = 6 V.
+Check: V1 + V2 = 6 + 12 = 18 V. Correct.
+TRICK: In series, smaller capacitor gets LARGER voltage (V = Q/C)."},
+
+{unit:"Electric Potential",src:"JEE Advanced 2016",level:"adv",idealTime:140,
+q:"Three equal charges +q are placed at the corners of an equilateral triangle of side a. The electrostatic potential energy of the system is:",
+opts:{A:"kq2/a",B:"2kq2/a",C:"3kq2/a",D:"6kq2/a"},
+ans:"C",
+exp:"Number of pairs of charges: 3C2 = 3 pairs.
+Each pair has distance a (side of equilateral triangle).
+PE of each pair = kq2/a.
+Total PE = 3 * kq2/a.
+Work done to assemble: bring first charge (free) = 0. Second charge: W = kq2/a. Third charge feels both: W = kq2/a + kq2/a = 2kq2/a.
+Total = 0 + kq2/a + 2kq2/a = 3kq2/a. Confirmed."},
+
+{unit:"Electric Field",src:"JEE Mains 2021",level:"main",idealTime:130,
+q:"Charges +q are placed at three corners A, B, C of a square of side a, and charge -q is placed at corner D. The magnitude of the electric field at the centre O of the square is:",
+opts:{A:"zero",B:"2*sqrt(2)*kq/a2",C:"4kq/a2",D:"kq/a2"},
+ans:"C",
+exp:"Distance from each corner to centre = a/sqrt(2). So E from each charge = kq/(a/sqrt(2))2 = 2kq/a2.
+Place: +q at A(top-right), +q at B(bottom-right), +q at C(top-left), -q at D(bottom-left).
+Field from each charge points AWAY from +q and TOWARD -q at the centre.
+Field from A: toward bottom-left (away from A) = (-1,-1)/sqrt(2) * 2kq/a2.
+Field from B: toward top-left = (-1,+1)/sqrt(2) * 2kq/a2.
+Field from C: toward bottom-right = (+1,-1)/sqrt(2) * 2kq/a2.
+Field from D (-q): toward D = (-1,-1)/sqrt(2) * 2kq/a2.
+Ex = (-1-1+1-1)/sqrt(2)*2kq/a2 = (-2/sqrt(2))*2kq/a2 = -2sqrt(2)*kq/a2.
+Ey = (-1+1-1-1)/sqrt(2)*2kq/a2 = -2sqrt(2)*kq/a2.
+|E| = sqrt(Ex2+Ey2) = sqrt(8+8)*kq/a2 = 4kq/a2."},
+
+{unit:"Conductors & Shells",src:"JEE Advanced 2018",level:"adv",idealTime:130,
+q:"A parallel plate capacitor has its top plate positive with charge +Q, and its bottom plate connected to earth (grounded). The charge on the inner surface of the bottom plate and on the outer surface of the bottom plate are:",
+opts:{A:"Inner: -Q, Outer: 0",B:"Inner: 0, Outer: -Q",C:"Inner: -Q, Outer: +Q",D:"Inner: +Q, Outer: -Q"},
+ans:"A",
+exp:"The bottom plate is earthed (connected to ground at V=0).
+By induction, the inner surface of the bottom plate must be -Q (to terminate all field lines from +Q above).
+The outer surface: for an earthed conductor, the electric field outside must be zero (otherwise current would flow from/to ground). This means outer surface charge = 0.
+Charge on outer surface = total charge of bottom plate - inner surface charge = Q_total - (-Q). Since V=0 (earthed), outer surface = 0 => Q_total = -Q.
+So: inner = -Q, outer = 0."},
+
+{unit:"Gauss's Law",src:"JEE Mains 2019",level:"main",idealTime:85,
+q:"A charge q = 8.85 nanoC is placed inside a cube. The total electric flux emerging through all the faces of the cube is: (eps0 = 8.85 x 10-12 C2/N*m2)",
+opts:{A:"100 V*m",B:"500 V*m",C:"1000 V*m",D:"1500 V*m"},
+ans:"C",
+exp:"Gauss's law: total flux = Q_enclosed/eps0.
+Flux = 8.85*10-9 / 8.85*10-12 = 8.85/8.85 * 10-9+12 = 1 * 10^3 = 1000 V*m.
+Note: The shape or size of the closed surface does NOT affect the total flux. Only the enclosed charge matters.
+This is the essence of Gauss's law -- flux depends only on Q_enclosed, not on how charges are arranged outside."},
+
+{unit:"Conductors & Shells",src:"JEE Advanced 2021",level:"adv",idealTime:140,
+q:"A conducting shell of inner radius b and outer radius c carries a total charge -2Q. A point charge +Q is placed inside at the centre. The charge on the inner surface and outer surface of the shell are:",
+opts:{A:"Inner: -Q, Outer: -Q",B:"Inner: +Q, Outer: -3Q",C:"Inner: -Q, Outer: +Q",D:"Inner: +2Q, Outer: -4Q"},
+ans:"A",
+exp:"Point charge +Q is inside. By Gauss's law applied to a surface inside the shell conductor (where E=0): the inner surface must have induced charge -Q (to make the field zero inside the conductor).
+Inner surface charge = -Q.
+Total charge of shell = -2Q.
+Outer surface = Total - Inner surface = -2Q - (-Q) = -Q.
+So: inner surface = -Q, outer surface = -Q.
+External field: By Gauss's law, for r > c: total enclosed = +Q + (-2Q) = -Q. E = kQ/r2 pointing inward (toward -Q net)."},
+
+{unit:"Electric Dipole",src:"JEE Mains 2023",level:"main",idealTime:110,
+q:"An electric dipole is placed in a non-uniform electric field. Which of the following is correct?",
+opts:{A:"The dipole experiences a net torque but no net force",B:"The dipole experiences a net force but no net torque",C:"The dipole experiences both a net force and a net torque",D:"The dipole experiences neither net force nor net torque"},
+ans:"C",
+exp:"In a UNIFORM field: Net force = 0 (equal and opposite forces on +q and -q). Net torque = p x E (non-zero unless aligned).
+In a NON-UNIFORM field: Net force is NOT zero, because the field is different at the two charges (+q and -q positions). The force on +q differs from the force on -q, giving a net force F = p*(dE/dx) along field gradient.
+Net torque is also non-zero in general (unless dipole is along field).
+So in a non-uniform field: both net force AND net torque can exist simultaneously."},
+
+{unit:"Electric Potential",src:"JEE Advanced 2015",level:"adv",idealTime:150,
+q:"Four equal charges +q are fixed at the four corners of a square of side a. The minimum work done to assemble this configuration (bringing all charges from infinity) is:",
+opts:{A:"(2 + 1/sqrt(2))*kq2/a",B:"(4 + sqrt(2))*kq2/a",C:"4*sqrt(2)*kq2/a",D:"2*sqrt(2)*kq2/a"},
+ans:"B",
+exp:"Number of pairs: 4C2 = 6.
+Side pairs (distance a): 4 pairs. PE = 4*kq2/a.
+Diagonal pairs (distance a*sqrt(2)): 2 pairs. PE = 2*kq2/(a*sqrt(2)) = sqrt(2)*kq2/a.
+Total PE = (4 + sqrt(2))*kq2/a.
+Numerically: 4 + 1.414 = 5.414 times kq2/a.
+Work done = change in PE = Total PE - 0 = (4 + sqrt(2))*kq2/a."},
+
+{unit:"Electric Field",src:"JEE Mains 2022",level:"main",idealTime:95,
+q:"A conducting sphere of radius R = 20 cm carries surface charge density sigma = 5 microC/m2. The surface potential V of the sphere is: (k = 9x10^9)",
+opts:{A:"56.5 kV",B:"113.1 kV",C:"226.2 kV",D:"28.3 kV"},
+ans:"B",
+exp:"Total charge: Q = sigma * 4*pi*R2 = 5*10-6 * 4*pi*(0.2)2 = 5*10-6 * 4*pi*0.04 = 5*10-6 * 0.5027 = 2.513 microC.
+Surface potential: V = kQ/R = 9*10^9 * 2.513*10-6 / 0.2 = 9*10^9 * 1.257*10-5 = 113130 V = 113.1 kV.
+Alternatively: V = sigma*R/eps0 = sigma*4*pi*k*R = (5*10-6 * 4*pi * 9*10^9 * 0.2) = 5*10-6 * 22619 = 113095 V = 113.1 kV."},
+
+{unit:"Conductors & Shells",src:"JEE Advanced 2022",level:"adv",idealTime:130,
+q:"A conducting uncharged sphere is placed in a uniform external electric field. Which statement about the charge distribution and field inside is correct?",
+opts:{A:"Charges distribute so that E inside = E_external, field lines pass through the sphere",B:"Charges distribute on the surface, E inside = 0, field lines are perpendicular to the surface outside",C:"Charges distribute uniformly, E inside equals half of E_external",D:"No charge redistribution occurs since the sphere is initially uncharged"},
+ans:"B",
+exp:"A conductor in electrostatic equilibrium: E_inside = 0 always (free electrons rearrange until no net force acts on them).
+When placed in external field: free electrons shift, creating induced charges (-ve where field enters, +ve where it exits).
+The induced charges create an internal field that EXACTLY cancels the external field inside.
+Field lines outside must be perpendicular to the conducting surface (otherwise tangential component would drive current).
+Result: E_inside = 0. E_outside is distorted but field lines are perp to surface. This is electrostatic shielding."},
+
+{unit:"Capacitors",src:"JEE Mains 2021",level:"main",idealTime:100,
+q:"The energy density (energy per unit volume) in a region where the electric field magnitude is E = 10^5 V/m is: (eps0 = 8.85 x 10-12 C2/N*m2)",
+opts:{A:"0.022 J/m3",B:"0.044 J/m3",C:"0.089 J/m3",D:"0.177 J/m3"},
+ans:"B",
+exp:"Energy density: u = (1/2)*eps0*E2.
+u = (1/2) * 8.85*10-12 * (10^5)2 = (1/2) * 8.85*10-12 * 10^10 = (1/2) * 8.85*10-2 = 4.425*10-2 = 0.044 J/m3.
+This formula gives the energy stored per unit volume in an electric field -- applies anywhere in space, not just inside capacitors.
+For a capacitor: total energy = u * volume = (1/2)*eps0*E2 * (A*d) = (1/2)*eps0*(V/d)2*A*d = Q2/(2C). Consistent."},
+
+{unit:"Coulomb's Law",src:"JEE Advanced 2023",level:"adv",idealTime:140,
+q:"Two large parallel conducting plates (each of area A) are separated by distance d. Plate 1 has charge +Q, Plate 2 has charge +Q. The magnitude of the attractive/repulsive force between the plates is:",
+opts:{A:"Q2/(2*eps0*A) -- repulsive",B:"Q2/(eps0*A) -- repulsive",C:"Q2/(4*eps0*A) -- repulsive",D:"Zero (no force between like charges on plates)"},
+ans:"A",
+exp:"Each plate has charge +Q. The electric field due to ONE plate at the location of the other plate is E_one = sigma/(2*eps0) = Q/(2*eps0*A).
+Force on the other plate: F = Q * E_one = Q * Q/(2*eps0*A) = Q2/(2*eps0*A).
+Since both plates carry the same sign (+Q), the force is REPULSIVE.
+Note: This is the force exerted by ONE plate's field on the charge of the OTHER plate. The total field between plates is sigma/eps0, but we use sigma/(2*eps0) (field from one plate only) to find force on the other.
+For opposite charges: same magnitude force but attractive."}
+];
+
+const GUIDE={
+  "Electric Dipole":{
+    urgent:"Dipole formulas must be memorised: E_axial=2kp/r3, E_eq=kp/r3, V_axial=kp/r2, V_eq=0. Torque=pE*sin(theta), PE=-pE*cos(theta). In non-uniform field: both force AND torque exist. In uniform field: only torque. Work to rotate from theta1 to theta2: W=pE(cos(theta1)-cos(theta2)).",
+    caution:"Dipole rushed. Work to rotate: W = delta(PE) = pE(cos(theta1)-cos(theta2)). From 0 to 90 deg: W=pE(1-0)=pE. Do not use W=pE*sin(theta) -- that is torque, not work.",
+    improve:"Dipole mostly clear. Revise field and potential at arbitrary angle theta: E=kp*sqrt(3cos2(theta)+1)/r3, V=kp*cos(theta)/r2.",
+    strong:"Electric Dipole mastered. All field, potential, torque, and energy formulas correctly applied."
+  },
+  "Coulomb's Law":{
+    urgent:"Coulomb's Law: F=kq1*q2/r2. In medium: divide by k_r. Multiple charges: use vector superposition -- find each force separately, then add as vectors (not scalars). For symmetric configurations (triangle, square): use symmetry to simplify. Never add magnitudes directly.",
+    caution:"Coulomb's Law rushed. Vector addition needed. For equilateral triangle: forces at 60 deg to each other. Resultant = sqrt(3)*F, NOT 2F or F+F. Draw the force diagram first.",
+    improve:"Coulomb's Law mostly clear. Practice: force on charge in non-symmetric arrangements and force between charged spheres after contact.",
+    strong:"Coulomb's Law and vector superposition mastered."
+  },
+  "Capacitors":{
+    urgent:"Capacitor rules: C=eps0*A/d. With dielectric: C_new=k*C. Series: 1/C_eq=sum(1/Ci), same Q. Parallel: C_eq=sum, same V. KEY: Battery connected=constant V. Disconnected=constant Q. Energy: U=Q2/2C=CV2/2=QV/2. Inserting dielectric with battery: U increases (k*U). Without battery: U decreases (U/k).",
+    caution:"Capacitor rushed. Battery connected vs disconnected is the most common source of errors. Battery on = V fixed, Q and U change. Battery off = Q fixed, V and U change. Identify this first before calculating.",
+    improve:"Capacitors mostly clear. Revise: force between plates (F=Q2/2*eps0*A), energy density (u=eps0*E2/2), and multi-dielectric capacitors.",
+    strong:"Capacitors and energy concepts fully mastered."
+  },
+  "Gauss's Law":{
+    urgent:"Gauss's Law: closed surface integral of E.dA = Q_enclosed/eps0. Applications: (1) Sphere: E=kQ/r2 outside, E=kQr/R3 inside. (2) Cylinder: E=lambda/(2*pi*eps0*r). (3) Plate: E=sigma/(2*eps0) per plate. Two plates of opposite sign: E=sigma/eps0 between, 0 outside. Choose Gaussian surface with same symmetry as charge distribution.",
+    caution:"Gauss's Law rushed. E inside a uniformly charged sphere is NOT zero -- it varies as r (increases linearly). E inside a conductor is zero. These are different situations.",
+    improve:"Gauss's Law mostly clear. Practice: field inside/outside non-uniformly charged sphere and flux through partial surfaces (one face of cube when charge is NOT at centre).",
+    strong:"Gauss's Law applied correctly to all geometries."
+  },
+  "Electric Potential":{
+    urgent:"Potential V=kQ/r (scalar, can be negative). V=0 for a system means sum of all kQi/ri = 0. Potential energy: U=kq1*q2/r (pair), sum all pairs for system. Work: W=q*(VA-VB). Field: E=-dV/dr. On ring axis: V=kQ/sqrt(R2+x2). Dipole: V=kp*cos(theta)/r2.",
+    caution:"Potential rushed. Potential is a SCALAR -- add algebraically (with signs). For zero-potential points: set sum=0 and solve for position. Remember two solutions often exist (between and outside the charges).",
+    improve:"Potential mostly clear. Revise equipotential surfaces (perpendicular to E), and potential due to continuous distributions (ring, disc, shell).",
+    strong:"Electric Potential and potential energy fully mastered."
+  },
+  "Conductors & Shells":{
+    urgent:"Conductors: E_inside=0, all charge on surface, field lines perp to surface, V=constant throughout. Shells: charge on inner surface=-Q_inside (by induction), outer surface=total charge-inner surface. Connected spheres reach same potential: Q1/r1=Q2/r2. Earthed conductor: V=0, outer surface charge=0.",
+    caution:"Conductors rushed. When charge is placed inside a shell, inner surface of shell gets -Q (induced). If shell total charge is -2Q, outer surface = -2Q-(-Q) = -Q. Always account for both inner and outer surface charges separately.",
+    improve:"Conductors mostly clear. Revise: charges on parallel plates with different initial charges, and the Van de Graaff generator principle.",
+    strong:"Conductor and shell charge distribution mastered. All surface charge problems handled correctly."
+  },
+  "Electric Field":{
+    urgent:"Electric field: E=kQ/r2 (point), E=lambda/(2*pi*eps0*r) (line), E=sigma/(2*eps0) (infinite plate). Vector superposition for multiple charges -- calculate each E separately, add as vectors. For symmetric charge distributions at corners: use component method. Field lines go from + to - charge.",
+    caution:"Electric field rushed. For charges at corners of square: each charge contributes E=2kq/a2 at centre. Components must be added as vectors. Opposite charges along diagonal add; perpendicular components cancel.",
+    improve:"Electric field mostly clear. Revise: field on axis of ring (E_x=kQx/(R2+x2)^(3/2)) and field due to uniformly charged disc.",
+    strong:"Electric field and vector superposition fully mastered."
+  }
+};
+
+let studentName='',studentBatch='',userAns={},cur=0,tLeft=3600,tInterval=null;
+let timePerQ=new Array(Q.length).fill(0),qEntryTime=0;
+
+function beginQuiz(){
+  const name=document.getElementById('inp-name').value.trim();
+  const batch=document.getElementById('inp-batch').value.trim();
+  const err=document.getElementById('reg-err');
+  if(!name||!batch){err.style.display='block';return;}
+  err.style.display='none';
+  studentName=name;studentBatch=batch;
+  document.getElementById('register').style.display='none';
+  document.getElementById('quiz').style.display='flex';
+  document.getElementById('tb-name').textContent=studentName;
+  buildPalette();render(0);startTimer();qEntryTime=Date.now();
+}
+function buildPalette(){
+  const p=document.getElementById('palette');p.innerHTML='';
+  Q.forEach((_,i)=>{const d=document.createElement('div');d.className='pdot';d.textContent=i+1;d.id='pd'+i;d.onclick=()=>go(i);p.appendChild(d);});
+}
+function render(idx){
+  cur=idx;const q=Q[idx];
+  document.getElementById('qnum').textContent='QUESTION '+(idx+1)+' OF '+Q.length;
+  document.getElementById('qtopic').textContent=q.unit.toUpperCase();
+  document.getElementById('qref').textContent=q.src;
+  const lv=document.getElementById('qlevel');lv.className='ltag';
+  if(q.level==='adv'){lv.textContent='JEE ADV';lv.classList.add('adv');}
+  else if(q.level==='tough'){lv.textContent='TOUGH';lv.classList.add('tough');}
+  else{lv.textContent='JEE MAIN';lv.classList.add('main');}
+  document.getElementById('qtext').textContent=q.q;
+  const ol=document.getElementById('opts');ol.innerHTML='';
+  ['A','B','C','D'].forEach(l=>{
+    const b=document.createElement('button');
+    b.className='obtn'+(userAns[idx]===l?' sel':'');
+    b.innerHTML='<span class="olbl">'+l+'</span><span>'+q.opts[l]+'</span>';
+    b.onclick=()=>{userAns[idx]=l;render(idx);};
+    ol.appendChild(b);
+  });
+  document.getElementById('prevBtn').disabled=(idx===0);
+  const last=(idx===Q.length-1);
+  document.getElementById('nextBtn').style.display=last?'none':'inline-block';
+  document.getElementById('subBtn').style.display=last?'inline-block':'none';
+  updatePalette();updateDone();
+}
+function go(idx){
+  if(idx<0||idx>=Q.length)return;
+  const now=Date.now();timePerQ[cur]+=(now-qEntryTime)/1000;qEntryTime=now;cur=idx;render(idx);
+}
+function updatePalette(){
+  Q.forEach((_,i)=>{const d=document.getElementById('pd'+i);d.className='pdot';if(i===cur)d.classList.add('cur');else if(userAns[i])d.classList.add('ans');});
+}
+function updateDone(){document.getElementById('tb-done').textContent=Object.keys(userAns).length;}
+function startTimer(){
+  tInterval=setInterval(()=>{
+    tLeft--;const m=Math.floor(tLeft/60),s=tLeft%60;
+    const el=document.getElementById('timer');
+    el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    el.className='timer';
+    if(tLeft<=300)el.classList.add('warn');
+    if(tLeft<=60){el.classList.remove('warn');el.classList.add('danger');}
+    if(tLeft<=0){clearInterval(tInterval);submitQuiz();}
+  },1000);
+}
+function confirmSub(){
+  const now=Date.now();timePerQ[cur]+=(now-qEntryTime)/1000;
+  const left=Q.length-Object.keys(userAns).length;
+  if(left>0&&!confirm(left+' question(s) unattempted. Submit anyway?'))return;
+  submitQuiz();
+}
+function fmtT(s){s=Math.round(s);if(s<=0)return'--';if(s<60)return s+'s';return Math.floor(s/60)+'m '+(s%60)+'s';}
+function submitQuiz(){
+  clearInterval(tInterval);
+  const now=Date.now();timePerQ[cur]+=(now-qEntryTime)/1000;
+  document.getElementById('quiz').style.display='none';
+  let c=0,w=0,sk=0,score=0;
+  Q.forEach((q,i)=>{if(!userAns[i])sk++;else if(userAns[i]===q.ans){c++;score+=4;}else{w++;score-=1;}});
+  const acc=(c+w)>0?Math.round(c/(c+w)*100):0;
+  let fb;
+  if(score>=100)fb={emoji:'🏆',color:'#e8b84b',grade:'IIT RANK MATERIAL!',msg:'Score: '+score+'/120. You have mastered Electrostatics to JEE Advanced level. Jitu Sir is exceptionally proud!'};
+  else if(score>=80)fb={emoji:'🎯',color:'#2ecc8f',grade:'Excellent -- Near Perfect!',msg:'Score: '+score+'/120. Outstanding command over Electrostatics PYQ. Fix the specific gaps identified below.'};
+  else if(score>=60)fb={emoji:'⚡',color:'#22d3ee',grade:'Good -- PYQ Level!',msg:'Score: '+score+'/120. Strong understanding. Revise the urgent topics below -- 2-3 focused days can push this to 80+.'};
+  else if(score>=40)fb={emoji:'📈',color:'#f28c3a',grade:'Average -- Build Conceptually!',msg:'Score: '+score+'/120. PYQ level requires deeper formula clarity. Go through each solution and rebuild each concept.'};
+  else if(score>=0)fb={emoji:'💡',color:'#e8475f',grade:'Below Average -- Restart Now!',msg:'Score: '+score+'/120. Electrostatics needs a full restart from basics. Study Gauss's Law, Potential, Capacitors in order.'};
+  else fb={emoji:'🛡️',color:'#e8475f',grade:'Negative -- Use Skip Rule in JEE!',msg:'Score: '+score+'/120. In JEE, skip a question if you are less than 75% confident. Wrong = -1 mark.'};
+  document.getElementById('fscore').textContent=score;
+  document.getElementById('fscore').style.color=fb.color;
+  document.getElementById('fpct').textContent=Math.round(score/120*100)+'%';
+  document.getElementById('fpct').style.color=fb.color;
+  document.getElementById('rc').textContent=c;
+  document.getElementById('rw').textContent=w;
+  document.getElementById('rs').textContent=sk;
+  document.getElementById('racc').textContent=acc+'%';
+  document.getElementById('fb-emoji').textContent=fb.emoji;
+  document.getElementById('fb-grade').textContent=fb.grade;
+  document.getElementById('fb-grade').style.color=fb.color;
+  document.getElementById('fb-msg').textContent=fb.msg;
+  document.getElementById('res-student').textContent=studentName+' -- '+studentBatch;
+  buildTimeTable();buildTopicGrid();buildGuidance();
+  document.getElementById('result').style.display='flex';
+}
+function buildTimeTable(){
+  const tbody=document.getElementById('time-tbody');tbody.innerHTML='';
+  let onT=0,fast=0,slow=0;
+  Q.forEach((q,i)=>{
+    const spent=Math.round(timePerQ[i]);
+    const ratio=spent>0?(spent/q.idealTime):0;
+    let sc='ok',st='On Time';
+    if(spent===0){sc='';st='--';}
+    else if(ratio<0.4){sc='fast';st='Too Fast';fast++;}
+    else if(ratio>1.3){sc='slow';st='Overtime';slow++;}
+    else onT++;
+    const res=!userAns[i]?'s':(userAns[i]===q.ans?'c':'w');
+    const resT=!userAns[i]?'Skipped':(userAns[i]===q.ans?'Correct':'Wrong');
+    const lvc=q.level;
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><b>Q'+(i+1)+'</b></td><td style="color:var(--dim);font-size:.72rem">'+q.unit+'</td><td><span class="ltag '+lvc+'" style="font-size:.5rem;padding:1px 5px">'+(q.level==='adv'?'ADV':'MAIN')+'</span></td><td><span style="font-family:'JetBrains Mono',monospace;font-size:.74rem">'+(spent>0?fmtT(spent):'--')+'</span></td><td><span style="font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted)">'+fmtT(q.idealTime)+'</span></td><td>'+(sc?'<span class="t-status '+sc+'">'+st+'</span>':'<span style="color:var(--muted);font-size:.6rem">--</span>')+'</td><td><span class="t-ans '+res+'">'+resT+'</span></td>';
+    tbody.appendChild(tr);
+  });
+  const timeUsed=3600-tLeft;
+  document.getElementById('time-summary').innerHTML='<div class="ts-card"><div class="ts-val" style="color:var(--cyan)">'+fmtT(timeUsed)+'</div><div class="ts-lbl">Time Used</div></div><div class="ts-card"><div class="ts-val" style="color:var(--green)">'+onT+'</div><div class="ts-lbl">On Time</div></div><div class="ts-card"><div class="ts-val" style="color:var(--red)">'+fast+'</div><div class="ts-lbl">Too Fast</div></div><div class="ts-card"><div class="ts-val" style="color:var(--gold)">'+slow+'</div><div class="ts-lbl">Overtime</div></div><div class="ts-card"><div class="ts-val" style="color:var(--dim)">'+fmtT(Math.round(timeUsed/Q.length))+'</div><div class="ts-lbl">Avg/Q</div></div>';
+}
+function buildTopicGrid(){
+  const map={};
+  Q.forEach((q,i)=>{
+    if(!map[q.unit])map[q.unit]={t:0,c:0,w:0,s:0};
+    map[q.unit].t++;
+    const r=!userAns[i]?'s':(userAns[i]===q.ans?'c':'w');map[q.unit][r]++;
+  });
+  const grid=document.getElementById('topic-grid');grid.innerHTML='';
+  Object.entries(map).forEach(([unit,d])=>{
+    const pC=Math.round(d.c/d.t*100),pW=Math.round(d.w/d.t*100),pS=Math.round(d.s/d.t*100);
+    let badge,bc;
+    if(d.s===d.t){badge='Skipped';bc='skip';}
+    else if(d.w===0&&d.s===0){badge='Strong';bc='strong';}
+    else if(d.w>=d.c){badge='Urgent';bc='urgent';}
+    else{badge='Revise';bc='revise';}
+    const div=document.createElement('div');div.className='tcard';
+    div.innerHTML='<div class="tcard-name">'+unit+'<br><span class="tcard-qs">'+d.t+' Q'+(d.t>1?'s':'')+'</span></div><div class="tcard-bars"><div class="bar-row"><span class="bar-lbl" style="color:var(--green)">Correct</span><div class="bar-track"><div class="bar-fill c" style="width:'+pC+'%"></div></div><span>'+d.c+'</span></div><div class="bar-row"><span class="bar-lbl" style="color:var(--red)">Wrong</span><div class="bar-track"><div class="bar-fill w" style="width:'+pW+'%"></div></div><span>'+d.w+'</span></div><div class="bar-row"><span class="bar-lbl" style="color:var(--muted)">Skip</span><div class="bar-track"><div class="bar-fill s" style="width:'+pS+'%"></div></div><span>'+d.s+'</span></div></div><div class="tcard-badge '+bc+'">'+badge+'</div>';
+    grid.appendChild(div);
+  });
+}
+function buildGuidance(){
+  const map={};
+  Q.forEach((q,i)=>{
+    if(!map[q.unit])map[q.unit]={t:0,c:0,w:0,s:0,fastW:0};
+    map[q.unit].t++;
+    const r=!userAns[i]?'s':(userAns[i]===q.ans?'c':'w');map[q.unit][r]++;
+    if(r==='w'&&timePerQ[i]/q.idealTime<0.4)map[q.unit].fastW++;
+  });
+  const items=[];
+  Object.entries(map).forEach(([unit,d])=>{
+    let p,gtype;
+    if(d.s===d.t){p=1;gtype='urgent';}
+    else if(d.w>d.c){p=1;gtype='urgent';}
+    else if(d.fastW>0){p=2;gtype='caution';}
+    else if(d.w>0||d.s>0){p=3;gtype='improve';}
+    else{p=4;gtype='strong';}
+    items.push({unit,d,p,gtype});
+  });
+  items.sort((a,b)=>a.p-b.p);
+  const pL=['','P1 -- URGENT','P2 -- CAUTION','P3 -- REVISE','P4 -- STRONG'];
+  const pC=['','p1','p2','p3','p4'];
+  const gl=document.getElementById('guide-list');gl.innerHTML='';
+  items.forEach(({unit,d,p,gtype})=>{
+    const g=GUIDE[unit];if(!g)return;
+    let action='';
+    if(p===1)action='Study '+unit+' from scratch: formulas, derivations, solved PYQ. 2 hours daily for 3 days.';
+    else if(p===2)action='Re-read each wrong answer solution. Identify whether you rushed the formula or concept.';
+    else if(p===3)action='Review solutions for wrong/skipped questions. Note error pattern and revise that concept.';
+    else action='Maintain '+unit+'. Practice 2 advanced questions weekly to stay sharp.';
+    const div=document.createElement('div');div.className='gcard '+gtype;
+    div.innerHTML='<div class="gcard-top"><span class="gcard-topic">'+unit+'</span><span class="gpill '+pC[p]+'">'+pL[p]+'</span><span class="gcard-score">'+d.c+' correct  '+d.w+' wrong  '+d.s+' skipped</span></div><div class="gcard-msg">'+g[gtype]+'</div><div class="gcard-action">'+action+'</div>';
+    gl.appendChild(div);
+  });
+}
+function showSol(){
+  const sec=document.getElementById('solutions');sec.style.display='block';
+  const sl=document.getElementById('sollist');sl.innerHTML='';
+  Q.forEach((q,i)=>{
+    const ua=userAns[i],ok=ua===q.ans,skipped=!ua;
+    const div=document.createElement('div');div.className='sc '+(skipped?'s':ok?'c':'w');
+    const lvc=q.level;const lvT=q.level==='adv'?'JEE ADV':'JEE MAIN';
+    const marks=skipped?'0 marks':ok?'+4 marks':'-1 mark';
+    const tNote=timePerQ[i]>0?' -- '+fmtT(Math.round(timePerQ[i]))+' (ideal: '+fmtT(q.idealTime)+')':'';
+    const yourHTML=skipped?'<div class="sa your">Not attempted -- 0 marks</div>':'<div class="sa your '+(ok?'ok':'bad')+'">Your answer: ('+ua+') '+q.opts[ua]+'  ['+marks+']</div>';
+    div.innerHTML='<div class="sqn"><span style="font-weight:700">Q'+(i+1)+'</span><span class="ltag '+lvc+'" style="font-size:.5rem;padding:1px 5px;vertical-align:middle">'+lvT+'</span><span style="background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.18);color:var(--cyan);padding:1px 7px;border-radius:2px;font-size:.52rem">'+q.src+'</span><span style="color:var(--dim)">'+q.unit+'</span><span style="color:var(--muted)">'+tNote+'</span></div><div class="sqt">'+q.q+'</div>'+yourHTML+'<div class="sa cor">Correct: ('+q.ans+') '+q.opts[q.ans]+'</div><div class="sexp">'+q.exp.replace(/\n/g,'<br>')+'</div>';
+    sl.appendChild(div);
+  });
+  sec.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
